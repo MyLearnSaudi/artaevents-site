@@ -1,0 +1,6 @@
+{
+  "name": "Artaevents",
+  "description": "Boutique luxury event planning, corporate galas, private celebrations, and bespoke floral stage design in Al-Safa, Jeddah, Saudi Arabia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
