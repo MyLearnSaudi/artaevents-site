@@ -1,5 +1,5 @@
 import { Instagram, Linkedin, MessageCircle, Share2, X } from 'lucide-react';
-import type { Language, SiteCopy } from '../data/content';
+import { getWhatsAppUrl, type Language, type SiteCopy } from '../data/content';
 
 interface FooterProps {
   copy: SiteCopy;
@@ -36,7 +36,7 @@ export function Footer({
     },
     {
       label: 'WhatsApp',
-      href: 'tel:0566002480',
+      href: getWhatsAppUrl(lang),
       icon: MessageCircle,
     },
     {

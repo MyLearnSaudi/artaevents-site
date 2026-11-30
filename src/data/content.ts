@@ -133,6 +133,16 @@ export interface SiteCopy {
   };
 }
 
+export const WHATSAPP_NUMBER = '966566002480';
+
+export function getWhatsAppUrl(lang: Language): string {
+  const message =
+    lang === 'ar'
+      ? 'مرحباً أرتا إيفنتس، أود الاستفسار عن تخطيط وتنسيق فعالية قادمة.'
+      : 'Hello Artaevents, I would like to inquire about planning an upcoming event.';
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const SITE_IMAGES = {
   hero: '/src/assets/images/hero_luxury_gala_1796035344979.jpg',
   mission: '/src/assets/images/mission_editorial_atelier_1796035343947.jpg',

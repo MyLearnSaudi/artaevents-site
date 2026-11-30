@@ -1,6 +1,6 @@
-import { ArrowDownRight, ArrowDownLeft, Globe, Phone } from 'lucide-react';
+import { ArrowDownRight, ArrowDownLeft, Globe, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
-import { SITE_IMAGES, type Language, type SiteCopy } from '../data/content';
+import { getWhatsAppUrl, SITE_IMAGES, type Language, type SiteCopy } from '../data/content';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroProps {
@@ -98,11 +98,14 @@ export function Hero({ copy, lang, onLanguageChange }: HeroProps) {
             </a>
 
             <a
-              href="tel:0566002480"
+              href={getWhatsAppUrl(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
               dir="ltr"
+              aria-label={`WhatsApp ${copy.hero.secondaryCta}`}
               className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-medium text-[#FAF8F4] bg-[#161411]/55 hover:bg-[#161411]/80 backdrop-blur-sm border border-[#EAE3D5]/45 hover:border-[#C8AD72] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8AD72]"
             >
-              <Phone className="w-4 h-4 text-[#C8AD72]" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 text-[#C8AD72]" aria-hidden="true" />
               <span>{copy.hero.secondaryCta}</span>
             </a>
           </div>

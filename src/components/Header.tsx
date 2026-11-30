@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, Phone, X } from 'lucide-react';
-import type { Language, SiteCopy } from '../data/content';
+import { Menu, MessageCircle, X } from 'lucide-react';
+import { getWhatsAppUrl, type Language, type SiteCopy } from '../data/content';
 
 interface HeaderProps {
   copy: SiteCopy;
@@ -26,6 +26,8 @@ export function Header({ copy, lang, onLanguageChange }: HeaderProps) {
     { href: '#gallery', label: copy.nav.gallery },
     { href: '#contact', label: copy.nav.contact },
   ];
+
+  const whatsappUrl = getWhatsAppUrl(lang);
 
   return (
     <header
@@ -63,10 +65,13 @@ export function Header({ copy, lang, onLanguageChange }: HeaderProps) {
         {/* Zone 3: Single Primary Action (+ mobile menu trigger on small screens) */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="tel:0566002480"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${copy.nav.callNow} (WhatsApp)`}
             className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#FAF8F4] bg-[#1B1917] hover:bg-[#332E28] border border-[#1B1917] rounded-sm transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6E34] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F4]"
           >
-            <Phone className="w-3.5 h-3.5 text-[#C8AD72]" aria-hidden="true" />
+            <MessageCircle className="w-3.5 h-3.5 text-[#C8AD72]" aria-hidden="true" />
             <span>{copy.nav.callNow}</span>
           </a>
 
