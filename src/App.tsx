@@ -7,6 +7,7 @@ import { Services } from './components/Services';
 import { Gallery } from './components/Gallery';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 const LANG_STORAGE_KEY = 'artaevents_lang';
 const COOKIE_STORAGE_KEY = 'artaevents_cookie_dismissed';
@@ -83,6 +84,12 @@ export default function App() {
         onLanguageChange={setLang}
         cookieBannerVisible={cookieBannerVisible}
         onDismissCookie={handleDismissCookie}
+      />
+
+      <FloatingWhatsApp
+        lang={lang}
+        label={copy.footer.whatsappLabel}
+        cookieBannerVisible={cookieBannerVisible}
       />
     </div>
   );

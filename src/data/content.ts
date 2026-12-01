@@ -115,6 +115,7 @@ export interface SiteCopy {
     detailsTitle: string;
     locationLabel: string;
     locationValue: string;
+    openInMaps: string;
     phoneLabel: string;
     phoneValue: string;
     emailContactLabel: string;
@@ -127,11 +128,15 @@ export interface SiteCopy {
     copyright: string;
     quickLinksTitle: string;
     followUsTitle: string;
+    whatsappLabel: string;
     cookieText: string;
     cookieAccept: string;
     cookieDismiss: string;
   };
 }
+
+export const GOOGLE_MAPS_URL =
+  'https://maps.google.com/?q=Al-Safa,+Jeddah,+Saudi+Arabia';
 
 export const WHATSAPP_NUMBER = '966566002480';
 
@@ -372,15 +377,20 @@ export const CONTENT: Record<Language, SiteCopy> = {
       detailsTitle: 'Al-Safa Studio Details',
       locationLabel: 'Location',
       locationValue: 'Al-Safa, Jeddah, Saudi Arabia',
+      openInMaps: 'Open in Google Maps',
       phoneLabel: 'Direct Line',
       phoneValue: '0566002480',
       emailContactLabel: 'Concierge Email',
       emailContactValue: 'concierge@artaevents.sa',
       hoursTitle: 'Business Hours',
       hoursRows: [
-        { day: 'Sunday – Thursday', hours: '09:30 AM – 08:00 PM' },
-        { day: 'Saturday', hours: '11:00 AM – 06:00 PM' },
-        { day: 'Friday', hours: 'By Appointment', closed: true },
+        { day: 'Monday', hours: '09:00 AM – 05:00 PM' },
+        { day: 'Tuesday', hours: '09:00 AM – 05:00 PM' },
+        { day: 'Wednesday', hours: '09:00 AM – 05:00 PM' },
+        { day: 'Thursday', hours: '09:00 AM – 05:00 PM' },
+        { day: 'Friday', hours: '09:00 AM – 05:00 PM' },
+        { day: 'Saturday', hours: 'Closed', closed: true },
+        { day: 'Sunday', hours: 'Closed', closed: true },
       ],
     },
     footer: {
@@ -388,6 +398,7 @@ export const CONTENT: Record<Language, SiteCopy> = {
       copyright: '© 2026 Artaevents - All Rights Reserved',
       quickLinksTitle: 'Navigation',
       followUsTitle: 'Connect',
+      whatsappLabel: 'Chat on WhatsApp',
       cookieText:
         'We use essential browser storage to remember your language preference and deliver a smooth browsing experience.',
       cookieAccept: 'Accept',
@@ -612,15 +623,20 @@ export const CONTENT: Record<Language, SiteCopy> = {
       detailsTitle: 'بيانات استوديو الصفا',
       locationLabel: 'الموقع',
       locationValue: 'حي الصفا، جدة، المملكة العربية السعودية',
+      openInMaps: 'افتح الموقع على الخريطة',
       phoneLabel: 'الرقم المباشر',
       phoneValue: '0566002480',
       emailContactLabel: 'البريد الإلكتروني للضيافة',
       emailContactValue: 'concierge@artaevents.sa',
       hoursTitle: 'ساعات العمل',
       hoursRows: [
-        { day: 'الأحد – الخميس', hours: '09:30 صباحاً – 08:00 مساءً' },
-        { day: 'السبت', hours: '11:00 صباحاً – 06:00 مساءً' },
-        { day: 'الجمعة', hours: 'بموعد مسبق', closed: true },
+        { day: 'الاثنين', hours: '09:00 صباحاً – 05:00 مساءً' },
+        { day: 'الثلاثاء', hours: '09:00 صباحاً – 05:00 مساءً' },
+        { day: 'الأربعاء', hours: '09:00 صباحاً – 05:00 مساءً' },
+        { day: 'الخميس', hours: '09:00 صباحاً – 05:00 مساءً' },
+        { day: 'الجمعة', hours: '09:00 صباحاً – 05:00 مساءً' },
+        { day: 'السبت', hours: 'مغلق', closed: true },
+        { day: 'الأحد', hours: 'مغلق', closed: true },
       ],
     },
     footer: {
@@ -628,6 +644,7 @@ export const CONTENT: Record<Language, SiteCopy> = {
       copyright: '© 2026 أرتا إيفنتس - جميع الحقوق محفوظة',
       quickLinksTitle: 'روابط سريعة',
       followUsTitle: 'تواصل معنا',
+      whatsappLabel: 'تواصل عبر واتساب',
       cookieText: 'نستخدم تخزين المتصفح الأساسي لحفظ تفضيل اللغة وتقديم تجربة تصفح سلسة.',
       cookieAccept: 'موافق',
       cookieDismiss: 'إغلاق',

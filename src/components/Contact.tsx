@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, type ChangeEvent, type FormEvent } from 'r
 import {
   AlertCircle,
   CheckCircle2,
+  ExternalLink,
   FileText,
   Mail,
   MapPin,
@@ -10,7 +11,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import type { SiteCopy } from '../data/content';
+import { GOOGLE_MAPS_URL, type SiteCopy } from '../data/content';
 
 interface ContactProps {
   copy: SiteCopy;
@@ -386,8 +387,20 @@ export function Contact({ copy, preselectedService }: ContactProps) {
                   <MapPin className="w-5 h-5 text-[#C8AD72] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <dt className="text-xs text-[#BFB6A5]">{copy.contact.locationLabel}</dt>
-                    <dd className="mt-1 text-base font-medium text-[#FAF8F4]">
-                      {copy.contact.locationValue}
+                    <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                      <span className="text-base font-medium text-[#FAF8F4]">
+                        {copy.contact.locationValue}
+                      </span>
+                      <a
+                        href={GOOGLE_MAPS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8AD72] hover:text-[#FAF8F4] underline underline-offset-4 decoration-[#C8AD72]/50 hover:decoration-[#FAF8F4] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8AD72] rounded-sm"
+                      >
+                        <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{copy.contact.openInMaps}</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      </a>
                     </dd>
                   </div>
                 </div>

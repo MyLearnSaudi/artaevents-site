@@ -1,5 +1,23 @@
-import { Instagram, Linkedin, MessageCircle, Share2, X } from 'lucide-react';
+import { Instagram, MessageCircle, Share2, X } from 'lucide-react';
 import { getWhatsAppUrl, type Language, type SiteCopy } from '../data/content';
+import { BrandLogo } from './BrandLogo';
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
+  );
+}
 
 interface FooterProps {
   copy: SiteCopy;
@@ -25,14 +43,14 @@ export function Footer({
 
   const socialLinks = [
     {
-      label: 'Instagram',
-      href: 'https://instagram.com',
+      label: lang === 'ar' ? 'إنستغرام' : 'Instagram',
+      href: 'https://www.instagram.com/arta.events?knvt=MXFpYTh3N2dhaDg0Mg==',
       icon: Instagram,
     },
     {
-      label: 'LinkedIn',
-      href: 'https://linkedin.com',
-      icon: Linkedin,
+      label: lang === 'ar' ? 'تيك توك' : 'TikTok',
+      href: 'https://www.tiktok.com/@arta.events?_r=1&_t=ZS-9BpuuP8p6g9',
+      icon: TikTokIcon,
     },
     {
       label: 'WhatsApp',
@@ -55,9 +73,10 @@ export function Footer({
             <div className="md:col-span-5 space-y-3">
               <a
                 href="#top"
-                className="font-display text-2xl font-semibold tracking-tight text-[#1B1917]"
+                aria-label={copy.brandName}
+                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6E34] rounded-sm"
               >
-                {copy.brandName}
+                <BrandLogo alt={copy.brandName} size="md" />
               </a>
               <p className="text-sm text-[#575148] max-w-sm leading-relaxed">
                 {copy.footer.tagline}
@@ -100,7 +119,8 @@ export function Footer({
                         target={isExternal ? '_blank' : undefined}
                         rel={isExternal ? 'noopener noreferrer' : undefined}
                         aria-label={item.label}
-                        className="inline-flex items-center justify-center w-10 h-10 bg-[#F3EFE6] hover:bg-[#1B1917] text-[#1B1917] hover:text-[#FAF8F4] border border-[#E5DEC9] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6E34]"
+                        title={item.label}
+                        className="inline-flex items-center justify-center w-10 h-10 bg-[#F3EFE6] hover:bg-[#1B1917] text-[#1B1917] hover:text-[#C8AD72] border border-[#E5DEC9] hover:border-[#C8AD72] hover:-translate-y-0.5 hover:shadow-[0_4px_14px_rgba(200,173,114,0.28)] rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6E34]"
                       >
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </a>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { getWhatsAppUrl, type Language, type SiteCopy } from '../data/content';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   copy: SiteCopy;
@@ -38,12 +39,13 @@ export function Header({ copy, lang, onLanguageChange }: HeaderProps) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Single-element Brand Logo */}
         <a
           href="#top"
-          className="font-display text-2xl font-semibold tracking-tight text-[#1B1917] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6E34] rounded-sm"
+          aria-label={copy.brandName}
+          className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C6E34] rounded-sm py-1"
         >
-          {copy.brandName}
+          <BrandLogo alt={copy.brandName} size="sm" />
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
